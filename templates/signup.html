@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermDetect - Create Account</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f8fa;
+            color: #333; line-height: 1.6;
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .logo-container { text-align: center; margin-bottom: 30px; }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .form-group { margin-bottom: 20px; }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        .form-row .form-group { flex: 1; }
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+        .btn:hover { background-color: #2980b9; }
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        .btn-outline:hover { background-color: #f1f9fe; }
+        .text-center { text-align: center; }
+        .mt-3 { margin-top: 15px; }
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        a:hover { text-decoration: underline; }
+        .alert {
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .alert-danger {
+            background-color: #fde8e7;
+            color: var(--danger-color);
+            border: 1px solid #f9c9c7;
+        }
+        .doctor-fields { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <div class="logo"> cancer detection </div>
+            <p>ML-Powered Skin Cancer Detection</p>
+        </div>
+
+        <div class="card">
+            <h1>Create Account</h1>
+
+            <div id="signupAlert" class="alert alert-danger"></div>
+
+            <form id="signupForm" method="POST" action="/signup">
+                <div class="form-group">
+                    <label for="userType">I am a</label>
+                    <select id="userType" name="user_type" onchange="toggleDoctorFields()">
+                        <option value="patient">Patient</option>
+                        <option value="doctor">Doctor</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="first_name" placeholder="Enter first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="last_name" placeholder="Enter last name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required>
+                </div>
+<div class="form-group">
+    <label for="address">Address</label>
+    <input type="text" id="address" name="address" placeholder="Enter your address" required>
+</div>
+
+<div class="form-group">
+    <label for="dob">Date of Birth</label>
+    <input type="date" id="dob" name="dob" required>
+</div>
+
+<div class="form-group">
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender" required>
+        <option value="">Select gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select>
+</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Create password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm password" required>
+                    </div>
+                </div>
+
+                <div id="doctorFields" class="doctor-fields">
+                    <div class="form-group">
+                        <label for="specialization">Specialization</label>
+                        <input type="text" id="specialization" name="specialization" placeholder="E.g., Dermatology">
+                    </div>
+                    <div class="form-group">
+                        <label for="license">Medical License Number</label>
+                        <input type="text" id="license" name="license" placeholder="Enter your license number">
+                    </div>
+                    <div class="form-group">
+                        <label for="hospital">Hospital/Clinic</label>
+                        <input type="text" id="hospital" name="hospital" placeholder="Enter your workplace">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Create Account</button>
+            </form>
+
+            <p class="text-center mt-3">
+                Already have an account? <a href="/login">Sign In</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function toggleDoctorFields() {
+            const userType = document.getElementById('userType').value;
+            const doctorFields = document.getElementById('doctorFields');
+            doctorFields.style.display = userType === 'doctor' ? 'block' : 'none';
+        }
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const alert = document.getElementById('signupAlert');
+
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                alert.style.display = 'block';
+                alert.textContent = 'Passwords do not match';
+                return;
+            }
+
+            // ✅ Do not redirect manually, Flask will handle it after successful submission
+        });
+    </script>
+</body>
+</html>
